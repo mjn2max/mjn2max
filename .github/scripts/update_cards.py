@@ -61,6 +61,14 @@ def check_safe(root):
             raise ValueError("the card loads something from outside itself")
 
 
+def minify_svg(body):
+    """Strip XML comments and inter-tag whitespace safely without altering text nodes."""
+    text = body.decode("utf-8")
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r">\s+<", "><", text.strip())
+    return text.encode("utf-8")
+
+
 def fetch(url, expected):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -75,7 +83,7 @@ def fetch(url, expected):
     if not root.tag.endswith("svg") or expected not in "".join(root.itertext()):
         raise ValueError("the response is not a complete card")
     check_safe(root)
-    return body
+    return minify_svg(body)
 
 
 def update(item, attempts=3, wait=5):

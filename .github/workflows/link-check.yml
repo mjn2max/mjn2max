@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - README.md
-      - icons/apps/**
+      - icons/**
       - .github/scripts/check_links.py
   workflow_dispatch:
 

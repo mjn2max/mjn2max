@@ -10,31 +10,31 @@ Mobile engineer with 8+ years in iOS, also building for Android, desktop, and ga
   <tbody>
     <tr>
       <td width="50%" valign="top">
-        <a href="https://apps.apple.com/app/id6738300000"><img src="icons/apps/lite-qr.svg" width="44" height="44" align="left" alt="Lite QR"></a>
+        <img src="icons/apps/lite-qr.svg" width="44" height="44" align="left" alt="">
         <a href="https://apps.apple.com/app/id6738300000"><strong>Lite QR</strong></a><br>
         Scans and creates QR codes, and warns you before you open a risky link
       </td>
       <td width="50%" valign="top">
-        <a href="https://apps.apple.com/app/id6738300374"><img src="icons/apps/random-now.svg" width="44" height="44" align="left" alt="Random Now"></a>
+        <img src="icons/apps/random-now.svg" width="44" height="44" align="left" alt="">
         <a href="https://apps.apple.com/app/id6738300374"><strong>Random Now</strong></a><br>
         Picks numbers, passwords, colors, dates, places and emojis at random
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
-        <a href="https://apps.apple.com/app/id6738300314"><img src="icons/apps/text-count.svg" width="44" height="44" align="left" alt="Text Count"></a>
+        <img src="icons/apps/text-count.svg" width="44" height="44" align="left" alt="">
         <a href="https://apps.apple.com/app/id6738300314"><strong>Text Count</strong></a><br>
         Counts words and characters as you type
       </td>
       <td width="50%" valign="top">
-        <a href="https://apps.apple.com/app/id6738300501"><img src="icons/apps/magic-mousepad.svg" width="44" height="44" align="left" alt="Magic Mousepad"></a>
+        <img src="icons/apps/magic-mousepad.svg" width="44" height="44" align="left" alt="">
         <a href="https://apps.apple.com/app/id6738300501"><strong>Magic Mousepad</strong></a><br>
         Turns your phone into a vibrating timer that can keep your computer awake
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
-        <a href="https://apps.apple.com/app/id6738299656"><img src="icons/apps/tally-counter-click.svg" width="44" height="44" align="left" alt="Tally Counter Click"></a>
+        <img src="icons/apps/tally-counter-click.svg" width="44" height="44" align="left" alt="">
         <a href="https://apps.apple.com/app/id6738299656"><strong>Tally Counter Click</strong></a><br>
         Counts anything with one big button, and saves your counts
       </td>
