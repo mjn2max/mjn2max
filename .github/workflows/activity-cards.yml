@@ -1,0 +1,36 @@
+name: Activity cards
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # daily
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: activity-cards
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the cards
+        run: python3 .github/scripts/update_cards.py
+      - name: Commit any changes
+        if: ${{ !cancelled() }} # keep the cards that did update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add icons/cards
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update activity cards"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" pull --rebase
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" push
