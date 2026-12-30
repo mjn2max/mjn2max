@@ -39,7 +39,7 @@ Mobile engineer with 8+ years in iOS, also building for Android, desktop, and ga
         Counts anything with one big button, and saves your counts
       </td>
       <td width="50%" valign="top">
-        <strong>Coming soon:</strong> <a href="https://mjn2max.github.io/clock/">Clock</a> (alarms, timers and world meetings in plain words) and <a href="https://mjn2max.github.io/fandom-dom/">Fandom Đóm</a> (concert lightstick that glows to the beat).
+        <strong>Coming soon:</strong> <a href="https://mjn2max.github.io/clock-plus/">Clock Plus</a> (alarms, timers and world meetings in plain words) and <a href="https://mjn2max.github.io/fandom-dom/">Fandom Đóm</a> (concert lightstick that glows to the beat).
       </td>
     </tr>
   </tbody>
