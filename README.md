@@ -69,7 +69,7 @@ Mobile engineer with 8+ years in iOS, also building for Android, desktop, and ga
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="icons/cards/streak-dark.svg">
-  <img width="495" height="195" src="icons/cards/streak-light.svg" alt="mjn2max's current and longest GitHub contribution streaks">
+  <img width="680" height="195" src="icons/cards/streak-light.svg" alt="mjn2max's GitHub contribution totals and streaks">
 </picture>
 
 ## Support

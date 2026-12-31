@@ -349,30 +349,37 @@ def render_streak_svg(stats, today, theme_name):
     curr_len, curr_start, curr_end, longest_len, longest_start, longest_end = compute_streaks(
         stats["days"], today
     )
+    year_prefix = f"{today.year}-"
+    this_year_total = sum(v for k, v in stats["days"].items() if k.startswith(year_prefix))
     total_range = f"{fmt_date(stats['created_at'])} - Present"
     curr_range = fmt_range(curr_start, curr_end, today)
     longest_range = fmt_range(longest_start, longest_end, today)
+    this_year_range = f"Jan 1, {today.year} - Present"
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 195" width="680" height="195">'
         f'<style>*{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}}</style>'
-        f'<defs><mask id="ring-mask"><rect width="495" height="195" fill="#fff"/>'
-        f'<ellipse cx="247.5" cy="32" rx="13" ry="18" fill="#000"/></mask></defs>'
-        f'<rect x="0.5" y="0.5" width="494" height="194" rx="4.5" fill="{c["bg"]}" stroke="{c["border"]}"/>'
-        f'<line x1="165" y1="28" x2="165" y2="170" stroke="{c["border"]}" stroke-width="1"/>'
-        f'<line x1="330" y1="28" x2="330" y2="170" stroke="{c["border"]}" stroke-width="1"/>'
+        f'<defs><mask id="ring-mask"><rect width="680" height="195" fill="#fff"/>'
+        f'<ellipse cx="255" cy="32" rx="13" ry="18" fill="#000"/></mask></defs>'
+        f'<rect x="0.5" y="0.5" width="679" height="194" rx="4.5" fill="{c["bg"]}" stroke="{c["border"]}"/>'
+        f'<line x1="170" y1="28" x2="170" y2="170" stroke="{c["border"]}" stroke-width="1"/>'
+        f'<line x1="340" y1="28" x2="340" y2="170" stroke="{c["border"]}" stroke-width="1"/>'
+        f'<line x1="510" y1="28" x2="510" y2="170" stroke="{c["border"]}" stroke-width="1"/>'
         f'<g text-anchor="middle">'
-        f'<text x="82.5" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{stats["total_contributions"]:,}</text>'
-        f'<text x="82.5" y="116" fill="{c["text"]}" font-size="14">Total Contributions</text>'
-        f'<text x="82.5" y="146" fill="{c["muted"]}" font-size="12">{html.escape(total_range)}</text>'
-        f'<circle cx="247.5" cy="71" r="40" fill="none" stroke="{c["accent"]}" stroke-width="5" mask="url(#ring-mask)"/>'
-        f'<g transform="translate(247.5,19.5)"><path fill="{c["accent"]}" d="M 1.5 0.67 C 1.5 0.67 2.24 3.32 2.24 5.47 C 2.24 7.53 0.89 9.2 -1.17 9.2 C -3.23 9.2 -4.79 7.53 -4.79 5.47 L -4.76 5.11 C -6.78 7.51 -8 10.62 -8 13.99 C -8 18.41 -4.42 22 0 22 C 4.42 22 8 18.41 8 13.99 C 8 8.6 5.41 3.79 1.5 0.67 Z M -0.29 19 C -2.07 19 -3.51 17.6 -3.51 15.86 C -3.51 14.24 -2.46 13.1 -0.7 12.74 C 1.07 12.38 2.9 11.53 3.92 10.16 C 4.31 11.45 4.51 12.81 4.51 14.2 C 4.51 16.85 2.36 19 -0.29 19 Z"/></g>'
-        f'<text x="247.5" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{curr_len}</text>'
-        f'<text x="247.5" y="140" fill="{c["accent"]}" font-size="14" font-weight="700">Current Streak</text>'
-        f'<text x="247.5" y="166" fill="{c["muted"]}" font-size="12">{html.escape(curr_range)}</text>'
-        f'<text x="412.5" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{longest_len}</text>'
-        f'<text x="412.5" y="116" fill="{c["text"]}" font-size="14">Longest Streak</text>'
-        f'<text x="412.5" y="146" fill="{c["muted"]}" font-size="12">{html.escape(longest_range)}</text>'
+        f'<text x="85" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{stats["total_contributions"]:,}</text>'
+        f'<text x="85" y="116" fill="{c["text"]}" font-size="14">Total Contributions</text>'
+        f'<text x="85" y="146" fill="{c["muted"]}" font-size="12">{html.escape(total_range)}</text>'
+        f'<circle cx="255" cy="71" r="40" fill="none" stroke="{c["accent"]}" stroke-width="5" mask="url(#ring-mask)"/>'
+        f'<g transform="translate(255,19.5)"><path fill="{c["accent"]}" d="M 1.5 0.67 C 1.5 0.67 2.24 3.32 2.24 5.47 C 2.24 7.53 0.89 9.2 -1.17 9.2 C -3.23 9.2 -4.79 7.53 -4.79 5.47 L -4.76 5.11 C -6.78 7.51 -8 10.62 -8 13.99 C -8 18.41 -4.42 22 0 22 C 4.42 22 8 18.41 8 13.99 C 8 8.6 5.41 3.79 1.5 0.67 Z M -0.29 19 C -2.07 19 -3.51 17.6 -3.51 15.86 C -3.51 14.24 -2.46 13.1 -0.7 12.74 C 1.07 12.38 2.9 11.53 3.92 10.16 C 4.31 11.45 4.51 12.81 4.51 14.2 C 4.51 16.85 2.36 19 -0.29 19 Z"/></g>'
+        f'<text x="255" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{curr_len}</text>'
+        f'<text x="255" y="140" fill="{c["accent"]}" font-size="14" font-weight="700">Current Streak</text>'
+        f'<text x="255" y="166" fill="{c["muted"]}" font-size="12">{html.escape(curr_range)}</text>'
+        f'<text x="425" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{longest_len}</text>'
+        f'<text x="425" y="116" fill="{c["text"]}" font-size="14">Longest Streak</text>'
+        f'<text x="425" y="146" fill="{c["muted"]}" font-size="12">{html.escape(longest_range)}</text>'
+        f'<text x="595" y="80" fill="{c["text"]}" font-size="28" font-weight="700">{this_year_total:,}</text>'
+        f'<text x="595" y="116" fill="{c["text"]}" font-size="14">This Year</text>'
+        f'<text x="595" y="146" fill="{c["muted"]}" font-size="12">{html.escape(this_year_range)}</text>'
         f"</g></svg>"
     )
 
